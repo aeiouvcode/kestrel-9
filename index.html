@@ -80,8 +80,7 @@
   #btnCover.down{background:#e8850c99;border-color:var(--amber2)}
   #btnReload{right:max(30px,calc(env(safe-area-inset-right) + 12px));bottom:max(136px,calc(env(safe-area-inset-bottom) + 112px));width:58px;height:58px;font-size:10px}
   #btnMode{right:max(30px,calc(env(safe-area-inset-right) + 12px));bottom:max(204px,calc(env(safe-area-inset-bottom) + 180px));width:58px;height:58px;font-size:9px}
-  #btnScope{left:max(30px,calc(env(safe-area-inset-left) + 12px));bottom:max(116px,calc(env(safe-area-inset-bottom) + 92px));width:58px;height:58px;font-size:10px;display:none}
-  #btnPause{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:44px;height:34px;border-radius:6px;font-size:14px}
+  #btnPause{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:6px;font-size:14px}
   #ammo{position:absolute;right:max(100px,calc(env(safe-area-inset-right) + 80px));bottom:max(150px,calc(env(safe-area-inset-bottom) + 126px));
     font-size:22px;font-weight:bold;color:var(--paper);text-shadow:2px 2px 0 #000;letter-spacing:2px;pointer-events:none;text-align:right}
   #ammo small{display:block;font-size:9px;letter-spacing:3px;color:#efe7d399}
@@ -129,7 +128,6 @@
   <button class="ctl" id="btnCover">COVER</button>
   <button class="ctl" id="btnReload">RLD</button>
   <button class="ctl" id="btnMode">AUTO</button>
-  <button class="ctl" id="btnScope">SCP</button>
 </div>
 
 <div class="screen" id="scr-menu">
@@ -615,7 +613,6 @@ function startMission(idx){
   const isSniper=m.type==='sniper';
   G.scoped=isSniper;
   equip(isSniper?'lr50':SAVE.primary);
-  $('btnScope').style.display=isSniper?'none':'none'; // scope is mission-driven
   loadStop(0);
   showScreen(null); $('hud').classList.remove('hidden');
   Audio2.ambient(true);
